@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Manali - Travel Destination Information Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f7f9fa;
+      color: #333333;
+    }
+    header {
+      background-color: #1e3d59;
+      color: #ffffff;
+      padding: 25px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    header p {
+      font-size: 15px;
+      color: #f5f0e1;
+    }
+    nav {
+      background-color: #17b978;
+      text-align: center;
+      padding: 10px 0;
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #1e3d59;
+    }
+    .wrapper {
+      display: flex;
+      max-width: 1100px;
+      margin: 20px auto;
+      gap: 20px;
+      padding: 0 15px;
+    }
+    main {
+      flex: 3;
+    }
+    aside {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 16px;
+      height: fit-content;
+    }
+    aside h3 {
+      color: #1e3d59;
+      border-bottom: 2px solid #17b978;
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+    }
+    aside ul {
+      list-style-type: disc;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+    aside li {
+      margin-bottom: 10px;
+    }
+    section {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+    h2 {
+      color: #1e3d59;
+      border-bottom: 2px solid #17b978;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+    article {
+      margin-bottom: 15px;
+    }
+    article h3 {
+      color: #17b978;
+      margin-bottom: 6px;
+      font-size: 17px;
+    }
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .gallery-grid figure {
+      flex: 1 1 calc(50% - 10px);
+      margin: 0;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #cccccc;
+    }
+    .gallery-grid figcaption {
+      font-size: 13px;
+      color: #666666;
+      margin-top: 4px;
+      text-align: center;
+    }
+    .media-card {
+      margin-bottom: 20px;
+    }
+    .media-card h4 {
+      margin-bottom: 6px;
+      color: #1e3d59;
+    }
+    video {
+      width: 100%;
+      max-height: 320px;
+      background: #000;
+      border-radius: 4px;
+    }
+    audio {
+      width: 100%;
+      margin-top: 5px;
+    }
+    iframe {
+      width: 100%;
+      height: 250px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+    }
+    .form-row {
+      margin-bottom: 14px;
+    }
+    .form-row label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .form-row input[type="text"],
+    .form-row input[type="email"],
+    .form-row input[type="tel"],
+    .form-row input[type="number"],
+    .form-row input[type="date"],
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .inline-options {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .inline-options label {
+      font-weight: normal;
+      cursor: pointer;
+    }
+    .btn-book {
+      background-color: #17b978;
+      color: #ffffff;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-book:hover {
+      background-color: #139c65;
+    }
+    .btn-clear {
+      background-color: #95a5a6;
+      color: #ffffff;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    .btn-clear:hover {
+      background-color: #7f8c8d;
+    }
+    footer {
+      background-color: #1e3d59;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+    @media (max-width: 768px) {
+      .wrapper {
+        flex-direction: column;
+      }
+      .gallery-grid figure {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Incredible India: Destination Travel Portal</h1>
+    <p>Discover picturesque hill stations, valleys, culture, and adventure</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#packages">Packages</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="wrapper" id="home">
+    <main>
+      <section id="destinations">
+        <h2>Destination Overview: Manali, Himachal Pradesh</h2>
+
+        <article>
+          <h3>About Manali</h3>
+          <p>Manali is a high-altitude Himalayan resort town in Himachal Pradesh, situated on the banks of the Beas River. Renowned for its snow-capped peaks, pine forests, lush valleys, and adventurous sports, it is one of northern India's premier tourist destinations for families, backpackers, and honeymooners alike.</p>
+        </article>
+
+        <article>
+          <h3>Best Time to Visit</h3>
+          <p><strong>Summer (March to June):</strong> Ideal for sightseeing, paragliding, river rafting, and pleasant weather (10°C to 25°C).</p>
+          <p><strong>Winter (October to February):</strong> Perfect for snowfall lovers, skiing in Solang Valley, and scenic snowy panoramas (sub-zero to 12°C).</p>
+        </article>
+
+        <article>
+          <h3>Popular Attractions</h3>
+          <ul>
+            <li><strong>Hadimba Devi Temple:</strong> An ancient wooden cave temple surrounded by tall cedar and deodar forests.</li>
+            <li><strong>Solang Valley:</strong> Adventure hub for skiing, zorbing, quad biking, and paragliding.</li>
+            <li><strong>Rohtang Pass & Atal Tunnel:</strong> Gateway to Lahaul-Spiti offering breathtaking glacier views.</li>
+            <li><strong>Old Manali & Mall Road:</strong> Bustling lanes known for local handicrafts, cafes, and wooden artifacts.</li>
+            <li><strong>Jogini Waterfall:</strong> Scenic trek leading to refreshing cascading waterfalls.</li>
+          </ul>
+        </article>
+
+        <article style="margin-top: 15px;">
+          <h3>Estimated Travel Budget</h3>
+          <p><strong>Budget Travelers:</strong> ₹8,000 - ₹12,000 per person (3N/4D using state buses and homestays).</p>
+          <p><strong>Standard Tour:</strong> ₹15,000 - ₹22,000 per person (3N/4D with 3-star hotel and local cab).</p>
+          <p><strong>Luxury Package:</strong> ₹30,000+ per person (4-star resort, private tours, and adventure activities).</p>
+        </article>
+
+        <article>
+          <h3>Practical Travel Tips</h3>
+          <p>1. Pre-book Rohtang Pass permits online well in advance during peak season.</p>
+          <p>2. Keep valid photo ID proofs and warm woollen layers handy, even during summer evenings.</p>
+          <p>3. Carry adequate cash as network connectivity at high altitudes can be intermittent.</p>
+        </article>
+      </section>
+
+      <section id="gallery">
+        <h2>Multimedia & Sights of Manali</h2>
+
+        <h3>Image Gallery</h3>
+        <div class="gallery-grid">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600&auto=format&fit=crop&q=80" alt="Snow Peaks of Manali Valley">
+            <figcaption>Himalayan Mountain Range</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1593181629936-11c609b8db9b?w=600&auto=format&fit=crop&q=80" alt="Solang Valley Adventure Area">
+            <figcaption>Solang Valley Adventure Grounds</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&auto=format&fit=crop&q=80" alt="Pine Forest and River">
+            <figcaption>Pine Forests & Clear Streams</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&auto=format&fit=crop&q=80" alt="Rohtang Pass Snow Valley">
+            <figcaption>Rohtang Scenic Vista</figcaption>
+          </figure>
+        </div>
+
+        <div class="media-card">
+          <h4>Promotional Travel Video:</h4>
+          <video controls poster="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&auto=format&fit=crop&q=80">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+        </div>
+
+        <div class="media-card">
+          <h4>Audio Destination Guide:</h4>
+          <audio controls>
+            <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+
+        <div class="media-card">
+          <h4>Destination Location (Google Map):</h4>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53956.88371306354!2d77.15175965!3d32.2396325!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39048708163fd0f9%3A0x8125883d7a04877e!2sManali%2C%20Himachal%20Pradesh!5e0!3m2!1sen!2sin!4v1680000000000" loading="lazy"></iframe>
+        </div>
+      </section>
+
+      <section id="packages">
+        <h2>Travel Package Enquiry Form</h2>
+        <form action="#" method="post">
+
+          <div class="form-row">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="name@example.com">
+          </div>
+
+          <div class="form-row">
+            <label for="phone">Phone Number * (10 Digits)</label>
+            <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="9876543210">
+          </div>
+
+          <div class="form-row">
+            <label for="travelers">Number of Travelers * (1 to 20)</label>
+            <input type="number" id="travelers" name="travelers" required min="1" max="20" value="2">
+          </div>
+
+          <div class="form-row">
+            <label for="travelDate">Travel Date *</label>
+            <input type="date" id="travelDate" name="travelDate" required>
+          </div>
+
+          <div class="form-row">
+            <label for="packageType">Package Type *</label>
+            <select id="packageType" name="packageType" required>
+              <option value="">-- Choose Package Tier --</option>
+              <option value="weekend">Weekend Getaway (2N/3D)</option>
+              <option value="adventure">Adventure & Trekking Special (4N/5D)</option>
+              <option value="honeymoon">Honeymoon Delight Package (5N/6D)</option>
+              <option value="family">Complete Family Holiday (6N/7D)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>Accommodation Preference *</label>
+            <div class="inline-options">
+              <label><input type="radio" name="accommodation" value="budget" required> Budget Homestay</label>
+              <label><input type="radio" name="accommodation" value="hotel"> 3-Star Hotel</label>
+              <label><input type="radio" name="accommodation" value="resort"> Luxury Resort</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Additional Services (Optional)</label>
+            <div class="inline-options">
+              <label><input type="checkbox" name="services" value="cab"> Private Cab Transfers</label>
+              <label><input type="checkbox" name="services" value="meals"> All Meals Included</label>
+              <label><input type="checkbox" name="services" value="adventure"> Paragliding / Skiing Pass</label>
+              <label><input type="checkbox" name="services" value="guide"> Certified Local Guide</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="specialRequests">Special Requests / Notes</label>
+            <textarea id="specialRequests" name="specialRequests" rows="4" placeholder="Any dietary preferences, hotel room requests, or travel queries..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-book">Submit Travel Enquiry</button>
+          <button type="reset" class="btn-clear">Reset Form</button>
+        </form>
+      </section>
+    </main>
+
+    <aside id="contact">
+      <h3>Quick Tour Facts</h3>
+      <ul>
+        <li><strong>Altitude:</strong> 2,050 meters (6,726 ft)</li>
+        <li><strong>Languages:</strong> Hindi, Pahari, English</li>
+        <li><strong>Nearest Airport:</strong> Bhuntar (Kullu) - 50 km</li>
+        <li><strong>Nearest Railway:</strong> Chandigarh - 310 km</li>
+      </ul>
+
+      <h3 style="margin-top: 20px;">Tourist Help Desk</h3>
+      <p style="font-size: 14px; margin-bottom: 8px;"><strong>Himachal Tourism Information:</strong><br>Mall Road Center, Manali</p>
+      <p style="font-size: 14px; margin-bottom: 8px;"><strong>Toll Free Helpline:</strong><br>1800-180-8077</p>
+      <p style="font-size: 14px;"><strong>Email Enquiry:</strong><br>info@manalitourism.gov.in</p>
+    </aside>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Travel Information Portal. Created for College Practical Assignment.</p>
+  </footer>
+
+</body>
+</html>
