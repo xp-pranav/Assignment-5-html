@@ -13,7 +13,7 @@ A simple, clean, and responsive product showcase website created for a college w
 ## Project Structure
 
 ```
-try/
+Assignment 5/
 ├── index.html       # Main HTML markup with product cards and images
 ├── style.css        # CSS Grid layout, styling, and media queries
 ├── script.js        # JavaScript event handling for buttons
